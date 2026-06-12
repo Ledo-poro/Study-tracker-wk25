@@ -1,0 +1,36 @@
+Information Gathered:
+- Project is a minimal React+Vite app.
+- src/App.jsx currently returns empty fragment.
+- src/App.css is empty.
+- src/main.jsx imports ./index.css, but src/index.css is missing.
+- No existing Components/Pages content.
+
+Plan (high-level, single-file app in App.jsx + App.css):
+1) Create missing src/index.css with modern baseline styles (optional but necessary due to import).
+2) Implement Study Tracker UI:
+   - Header with app name and clear-data button.
+   - Left panel: list of study sessions (today/this week filter optional) with duration + date.
+   - Main panel: timer card (start/pause/reset) with current session notes.
+   - Right panel: summary stats (total studied today/week, sessions count) + editable tags optional.
+3) Data model persisted to localStorage:
+   - sessions: [{id, startedAt, endedAt, durationSec, notes, tags}]
+   - Keep current running session separately (in-memory + persist partial timer startAt).
+4) Implement timer logic using setInterval; prevent drift by deriving elapsed from Date.now.
+5) Add responsive modern design in App.css: glass/gradient background, cards, typography.
+6) Add UX: keyboard-friendly buttons, disabled states, confirm on clear.
+7) Run `npm run lint` and `npm run build` and fix any ESLint issues.
+
+Dependent Files to be edited:
+- study-tracker/src/App.jsx
+- study-tracker/src/App.css
+- study-tracker/src/index.css (create)
+- study-tracker/TODO.md (update checklist)
+
+Followup steps:
+- Run dev server (npm run dev) and verify timer + persistence.
+- Run lint/build.
+
+<ask_followup_question>
+Confirm this feature set: study sessions with timer + notes, list of sessions, summary stats, and localStorage persistence. Approve proceeding to implement.
+</ask_followup_question>
+
